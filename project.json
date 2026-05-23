@@ -1,0 +1,32 @@
+{
+  "overview": "INQXN is India's #1 Business Dating-Data-Deal Platform — a unicorn-level entrepreneurship network blending LinkedIn, Tinder, Upwork, and Zoom. It connects founders, investors, and professionals through smart matching (Dating), business deal discovery (Economy), curated industry news (News), and 10+ advanced modules for jobs, events, fundraising, advisory, and more. Built for India's startup ecosystem with full payment integration, wallet system, and INQXN's signature glassmorphism design.",
+  "features": [
+    "Business Dating (swipe-based founder/investor matching with AI recommendations)",
+    "Economy module with Deals (RFQ/buy-sell) and Finance (equity/debt/grants) tabs",
+    "News feed with curated industry headlines and user-generated business posts",
+    "10 advanced modules: Jobs, Events, Know-How, Advisory, Fundraisers, Boardroom, Collab Hub, Insights, Marketplace, Exchange",
+    "Stripe wallet system with Add Funds, Withdraw, and transaction history",
+    "Promotions & Ad Manager with campaign performance metrics",
+    "Business Pages with follower analytics and owner dashboard",
+    "Startup Valuation Calculator and Rating Scorecard",
+    "Real-time messaging with polling-based updates",
+    "AMA floating assistant with smart recommendations",
+    "Leaderboard for top connectors, earners, and trending profiles",
+    "Global Create button for all content types from one place",
+    "4 subscription plans (Plus, Pro, Premium, Prime) with GST-exclusive pricing"
+  ],
+  "category": "social-networking",
+  "tags": [
+    "entrepreneurship",
+    "networking",
+    "startup",
+    "india",
+    "matchmaking",
+    "deals",
+    "fundraising",
+    "business",
+    "social",
+    "marketplace"
+  ],
+  "last_updated": "2026-04-22T21:50:14.444Z"
+}

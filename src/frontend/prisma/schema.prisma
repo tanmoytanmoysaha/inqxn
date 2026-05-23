@@ -1,0 +1,276 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id         BigInt   @id
+  name       String
+  bio        String
+  avatar     String
+  role       String
+  company    String
+  sector     String
+  location   String
+  isVerified Boolean
+  earnings   BigInt
+  skills     String // JSON serialized Array<string>
+  createdAt  DateTime @default(now())
+}
+
+model WalletTransaction {
+  id          BigInt   @id @default(autoincrement())
+  userId      BigInt
+  txType      String // "topup" | "earning" | "withdrawal"
+  amount      BigInt
+  status      String // "pending" | "completed" | "failed"
+  timestamp   BigInt
+  description String
+}
+
+model Profile {
+  id         BigInt @id
+  name       String
+  bio        String
+  avatar     String
+  role       String
+  company    String
+  sector     String
+  location   String
+  lookingFor String
+  skills     String // JSON serialized Array<string>
+}
+
+model Match {
+  id        Int    @id @default(autoincrement())
+  profileId BigInt
+  name      String
+  role      String
+  company   String
+  sector    String
+  avatar    String
+  matchedAt BigInt
+}
+
+model Conversation {
+  id               BigInt @id
+  participantName  String
+  participantRole  String
+  participantAvatar String
+  lastMessage      String
+  lastMessageTime  BigInt
+  unreadCount      BigInt
+}
+
+model Message {
+  id             BigInt  @id @default(autoincrement())
+  conversationId BigInt
+  senderId       BigInt
+  senderName     String
+  text           String
+  timestamp      BigInt
+  isOwn          Boolean
+}
+
+model AppModule {
+  id          BigInt  @id
+  name        String
+  description String
+  icon        String
+  isActive    Boolean
+  comingSoon  Boolean
+  category    String
+}
+
+model JobListing {
+  id          String  @id
+  title       String
+  postedAt    BigInt
+  salary      String
+  jobType     String
+  isRemote    Boolean
+  description String
+  sector      String
+  company     String
+  companyLogo String
+  skills      String // JSON serialized Array<string>
+  location    String
+  applicants  BigInt
+}
+
+model Event {
+  id              String  @id
+  organizer       String
+  title           String
+  maxAttendees    BigInt
+  date            String
+  tags            String // JSON serialized Array<string>
+  time            String
+  organizerAvatar String
+  isOnline        Boolean
+  description     String
+  attendees       BigInt
+  category        String
+  price           String
+  location        String
+  isRSVPed        Boolean
+}
+
+model LiveSession {
+  id          String @id
+  title       String
+  hostName    String
+  hostId      String
+  startTime   BigInt
+  viewerCount BigInt
+  status      String // "live" | "ended"
+}
+
+model LiveChatMessage {
+  id         String @id
+  sessionId  String
+  senderId   String
+  senderName String
+  text       String
+  timestamp  BigInt
+}
+
+model Poll {
+  id          String   @id
+  question    String
+  creatorId   String
+  creatorName String
+  createdAt   BigInt
+  status      String   // "active" | "closed"
+  voters      String   // JSON serialized Array<string>
+}
+
+model PollOption {
+  id     String @id
+  pollId String
+  text   String
+  votes  BigInt
+}
+
+model BusinessPage {
+  id            BigInt   @id
+  name          String
+  tagline       String
+  about         String
+  sector        String
+  stage         String
+  logoInitial   String
+  logoColor     String
+  coverGradient String
+  followerCount BigInt
+  isFollowing   Boolean
+  isOwner       Boolean
+  website       String
+  location      String
+  foundedYear   Int
+  teamSize      String
+  funding       String
+  mission       String
+  verified      Boolean
+  createdAt     BigInt
+}
+
+model Post {
+  id           BigInt @id
+  authorId     BigInt
+  authorName   String
+  authorAvatar String
+  authorRole   String
+  text         String
+  likes        BigInt
+  timestamp    BigInt
+  tags         String // JSON serialized Array<string>
+}
+
+model PostReaction {
+  postId         String @id
+  love           BigInt
+  celebrate      BigInt
+  thoughtful     BigInt
+  clap           BigInt
+  support        BigInt
+  voteUp         BigInt
+  voteDown       BigInt
+  ratingCount    BigInt
+  rating         BigInt
+  shareCount     BigInt
+  userReaction   String? // e.g., "love", "clap", "celebrate", "thoughtful", "support", etc.
+}
+
+model AdPromotion {
+  id             BigInt @id
+  ownerId        BigInt
+  title          String
+  description    String
+  adType         String // "job" | "post" | "event" | "general"
+  targetAudience String
+  ctaUrl         String
+  duration       BigInt
+  budget         BigInt
+  status         String // "active" | "completed" | "paused"
+  impressions    BigInt
+  clicks         BigInt
+  conversions    BigInt
+  spent          BigInt
+  createdAt      BigInt
+}
+
+model StartupRating {
+  id           BigInt @id
+  startupId    String
+  startupName  String
+  raterId      String
+  raterName    String
+  traction     BigInt
+  team         BigInt
+  market       BigInt
+  product      BigInt
+  funding      BigInt
+  overallScore Float
+  comment      String
+  createdAt    BigInt
+}
+
+model Comment {
+  id         BigInt @id @default(autoincrement())
+  postId     BigInt
+  text       String
+  authorName String
+  timestamp  BigInt
+}
+
+model BusinessPagePost {
+  id          BigInt @id @default(autoincrement())
+  pageId      BigInt
+  text        String
+  pageName    String
+  sector      String
+  pageLogoUrl String
+  timestamp   BigInt
+  love        BigInt @default(0)
+  celebrate   BigInt @default(0)
+  thoughtful  BigInt @default(0)
+  clap        BigInt @default(0)
+  support     BigInt @default(0)
+}
+
+model BusinessAnalytics {
+  id             Int    @id @default(autoincrement())
+  pageId         BigInt
+  period         String
+  impressions    BigInt @default(0)
+  profileVisits  BigInt @default(0)
+  postReach      BigInt @default(0)
+  followerGrowth BigInt @default(0)
+  topPosts       String // JSON serialized Array<TopPost>
+}
+
